@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My 360° Panorama</title>
+
+  <style>
+    @import 'https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.css';
+    html, body, #viewer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      font-family: sans-serif;
+      background: #000;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three/build/three.module.js",
+        "@photo-sphere-viewer/core": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.module.js"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div id="viewer"></div>
+
+  <script type="module">
+    import { Viewer } from '@photo-sphere-viewer/core';
+
+    new Viewer({
+      container: 'viewer',
+      panorama: './kajiki_photo.jpg', // ← あなたの360°画像ファイル
+      caption: 'My 360° Photo <b>&copy; あなたの名前</b>',
+      defaultYaw: 0, // 初期の向き
+    });
+  </script>
+</body>
+</html>
